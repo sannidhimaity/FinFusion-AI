@@ -15,27 +15,94 @@ USD_TO_INR = 83
 
 # Company Name → Stock Symbol mapping
 stock_dict = {
+
+    # 🇺🇸 US TECH
     "Apple": "AAPL",
-    "Tesla": "TSLA",
+    "Microsoft": "MSFT",
     "Google": "GOOGL",
     "Amazon": "AMZN",
-    "Microsoft": "MSFT"
+    "Tesla": "TSLA",
+    "Meta": "META",
+    "Nvidia": "NVDA",
+    "Netflix": "NFLX",
+    "Adobe": "ADBE",
+    "Intel": "INTC",
+
+    # 🇮🇳 Indian IT
+    "TCS": "TCS.NS",
+    "Infosys": "INFY.NS",
+    "Wipro": "WIPRO.NS",
+    "HCL Tech": "HCLTECH.NS",
+    "Tech Mahindra": "TECHM.NS",
+
+    # 🇮🇳 Banking
+    "HDFC Bank": "HDFCBANK.NS",
+    "ICICI Bank": "ICICIBANK.NS",
+    "SBI": "SBIN.NS",
+    "Kotak Mahindra Bank": "KOTAKBANK.NS",
+    "Axis Bank": "AXISBANK.NS",
+    "IndusInd Bank": "INDUSINDBK.NS",
+
+    # 🇮🇳 FMCG
+    "Hindustan Unilever": "HINDUNILVR.NS",
+    "ITC": "ITC.NS",
+    "Nestle India": "NESTLEIND.NS",
+    "Dabur": "DABUR.NS",
+    "Britannia": "BRITANNIA.NS",
+
+    # 🇮🇳 Auto
+    "Maruti Suzuki": "MARUTI.NS",
+    "Tata Motors": "TATAMOTORS.NS",
+    "Mahindra & Mahindra": "M&M.NS",
+    "Hero MotoCorp": "HEROMOTOCO.NS",
+    "Bajaj Auto": "BAJAJ-AUTO.NS",
+
+    # 🇮🇳 Energy
+    "Reliance": "RELIANCE.NS",
+    "ONGC": "ONGC.NS",
+    "NTPC": "NTPC.NS",
+    "Power Grid": "POWERGRID.NS",
+    "Adani Green": "ADANIGREEN.NS",
+
+    # 🇮🇳 Pharma
+    "Sun Pharma": "SUNPHARMA.NS",
+    "Dr Reddy": "DRREDDY.NS",
+    "Cipla": "CIPLA.NS",
+    "Divis Labs": "DIVISLAB.NS",
+
+    # 🇮🇳 Infra
+    "Larsen & Toubro": "LT.NS",
+    "Adani Ports": "ADANIPORTS.NS",
+    "UltraTech Cement": "ULTRACEMCO.NS",
+
+    # 🌍 ETFs
+    "S&P 500 ETF": "SPY",
+    "Nasdaq ETF": "QQQ",
+    "Dow Jones ETF": "DIA",
+
+    # 🪙 Crypto
+    "Bitcoin": "BTC-USD",
+    "Ethereum": "ETH-USD",
+    "Solana": "SOL-USD",
+    "Dogecoin": "DOGE-USD",
+
+    # 🔋 EV
+    "Ola Electric": "OLAELEC.NS"
 }
 
-# Dropdown with company names
+# Dropdown
 company_name = st.selectbox("Select Company", list(stock_dict.keys()))
-
-# Get actual symbol
 stock_option = stock_dict[company_name]
 
 days_to_predict = st.slider("Days to Predict", 1, 7, 3)
 
 # Load Data
-data = yf.download(stock_option, start="2020-01-01", end="2024-01-01")
+data = yf.download(stock_option, start="2005-01-01", end="2026-02-19")
 data = data[['Close']]
 
-# Convert to INR
-data['Close'] = data['Close'] * USD_TO_INR
+# 🔥 Convert ONLY if NOT Indian stock
+if ".NS" not in stock_option:
+    data['Close'] = data['Close'] * USD_TO_INR
 
 # Create prediction column
 data['Prediction'] = data['Close'].shift(-1)
